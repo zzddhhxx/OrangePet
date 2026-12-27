@@ -1,0 +1,15 @@
+name: Publish signed 3.0.1
+on:
+  push:
+    branches: [distribution]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '18495e7450abbbcc4b1a44c14883b806f8b69b8737df8b7e8bf3b10ffe550fd7  Orange-3.0.1.apk' | sha256sum -c -
+      - run: gh release create v3.0.1 Orange-3.0.1.apk --target main --title '橘子桌宠 v3.0.1' --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
