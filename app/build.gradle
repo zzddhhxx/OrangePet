@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'studio.mikan.pocketcat'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'studio.mikan.pocketcat'
+        minSdk 26
+        targetSdk 35
+        versionCode 15
+        versionName '3.0.1'
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
